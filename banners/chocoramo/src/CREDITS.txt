@@ -1,0 +1,5 @@
+Fotos de producto: Open Food Facts (https://world.openfoodfacts.org), licencia CC BY-SA 3.0.
+- off-chocoramo-x5.jpg  — producto 7702914596794 (Ponqué CHOCORAMO x5), imagen front_es rev 27
+- off-chocoramo-65g.jpg — producto 7702914596787 (Ponqué CHOCORAMO Tajada 65 g), imagen front_es rev 55
+chocoramo-pack.png y chocoramo-logo.png son recortes de off-chocoramo-x5.jpg (misma licencia).
+Marca y logo Chocoramo © Productos Ramo S.A.S.

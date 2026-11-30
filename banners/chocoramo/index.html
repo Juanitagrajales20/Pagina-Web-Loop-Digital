@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocoramo — Display set</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#08090A;color:#EDEFEA;font-family:'Archivo',sans-serif;padding:48px clamp(16px,4vw,64px) 64px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid #242723;margin-bottom:40px}
+  .k{font:700 10px/1 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:#E8FF52}
+  h1{margin-top:14px;font-weight:900;font-variation-settings:'wdth' 125;font-size:clamp(30px,4vw,52px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase}
+  header p{color:#9C9A95;font-size:14px;line-height:1.6;max-width:44ch}
+  .grid{display:flex;flex-wrap:wrap;gap:40px 40px;align-items:flex-start}
+  figure{display:flex;flex-direction:column;gap:12px;max-width:100%}
+  figcaption{font:700 10px/1 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:#C7C9C3;white-space:nowrap}
+  .slot{overflow:hidden;max-width:100%}
+  iframe{display:block;border:0;transform-origin:top left}
+  .row{width:100%}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <span class="k">Display · Chocoramo</span>
+    <h1>Chocoramo — Display set</h1>
+  </div>
+  <p>Banners HTML5 animados (3 frames, loop 12 s): el antojo no tiene tamaño → para cada nivel de hambre hay un Chocoramo → calma el antojo.</p>
+</header>
+<div class="grid">
+  <figure class="row"><figcaption>Advertising · 970 × 250</figcaption><div class="slot"><iframe src="chocoramo-banner.html?s=970x250" width="970" height="250" scrolling="no" title="Chocoramo 970x250"></iframe></div></figure>
+  <figure class="row"><figcaption>Advertising · 728 × 90</figcaption><div class="slot"><iframe src="chocoramo-banner.html?s=728x90" width="728" height="90" scrolling="no" title="Chocoramo 728x90"></iframe></div></figure>
+  <figure><figcaption>Advertising · 300 × 600</figcaption><div class="slot"><iframe src="chocoramo-banner.html?s=300x600" width="300" height="600" scrolling="no" title="Chocoramo 300x600"></iframe></div></figure>
+  <figure><figcaption>Advertising · 160 × 600</figcaption><div class="slot"><iframe src="chocoramo-banner.html?s=160x600" width="160" height="600" scrolling="no" title="Chocoramo 160x600"></iframe></div></figure>
+  <figure><figcaption>Advertising · 300 × 250</figcaption><div class="slot"><iframe src="chocoramo-banner.html?s=300x250" width="300" height="250" scrolling="no" title="Chocoramo 300x250"></iframe></div></figure>
+</div>
+<script>
+  /* Banners anchos se escalan para caber (sin scroll horizontal) */
+  function fit(){document.querySelectorAll('.slot').forEach(function(s){var f=s.firstElementChild,w=+f.getAttribute('width'),h=+f.getAttribute('height');var a=s.parentElement.clientWidth;var k=Math.min(1,a/w);f.style.transform='scale('+k+')';s.style.width=(w*k)+'px';s.style.height=(h*k)+'px';});}
+  addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

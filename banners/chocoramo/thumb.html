@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Chocoramo — thumbnail showroom</title>
+<!-- Composición 1200×630 para la card del showroom (se captura a uploads/display-chocoramo.png).
+     Misma geometría que las demás cards de Display (medida en display-sprite / display-tiger-crystal):
+     esquina sup. izq. del panel en (134, 6), giro 10°, ancho 1068, bisel ~44 px. -->
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1200px;height:630px;overflow:hidden;background:transparent}
+  .panel{position:absolute;left:134px;top:6px;width:1068px;height:820px;border-radius:58px;transform-origin:0 0;transform:rotate(10deg);
+    background:linear-gradient(150deg,#FFD9B8 0%,#FF9A4D 28%,#FF5A0A 60%,#B83200 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+  .inner{position:absolute;left:44px;top:44px;width:980px}
+  .lb{width:980px;height:252.6px;overflow:hidden;border-radius:4px}
+  .lb iframe{transform:scale(1.0103);transform-origin:0 0}
+  .row{position:relative;margin-top:16px;width:980px;height:640px}
+  .row .it{position:absolute;top:0;width:316px;overflow:hidden;border-radius:4px}
+  .row .it iframe{transform:scale(1.0533);transform-origin:0 0}
+  .row .a{left:0;height:263.3px}
+  .row .b{left:332px;height:632px}
+  .row .c{left:664px;height:263.3px}
+  iframe{display:block;border:0;background:transparent}
+  .arrow{position:absolute;right:22px;top:20px;width:130px;height:130px;border-radius:50%;border:3px solid #2A2668;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="inner">
+      <div class="lb"><iframe src="chocoramo-banner.html?s=970x250&t=10200" width="970" height="250" scrolling="no"></iframe></div>
+      <div class="row">
+        <div class="it a"><iframe src="chocoramo-banner.html?s=300x250&t=2800" width="300" height="250" scrolling="no"></iframe></div>
+        <div class="it b"><iframe src="chocoramo-banner.html?s=300x600&t=6600" width="300" height="600" scrolling="no"></iframe></div>
+        <div class="it c"><iframe src="chocoramo-banner.html?s=300x250&t=10200" width="300" height="250" scrolling="no"></iframe></div>
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><svg width="58" height="40" viewBox="0 0 58 40" fill="none" stroke="#2A2668" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h52M36 3l18 17-18 17"/></svg></div>
+</body>
+</html>

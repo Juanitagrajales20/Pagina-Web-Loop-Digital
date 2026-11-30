@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocoramo — Display banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<!--
+  Banner display Chocoramo (HTML5, animado, loop 12 s, 3 frames).
+  Uso: chocoramo-banner.html?s=300x250 | 300x600 | 160x600 | 970x250 | 728x90   (opcional &t=ms congela el instante)
+  Assets: chocoramo-logo.png y chocoramo-pack.png — recortes de fotos de Open Food Facts (CC BY-SA), ver src/CREDITS.txt.
+  Estilo tomado de @chocoramoficial: naranja intenso, titulares condensados blanco/amarillo, franjas magenta y azul.
+-->
+<style>
+  :root{--or:#FF5A0A;--or-d:#E23F00;--yel:#FFE14D;--mag:#FF2E8A;--blue:#1E63E0;--t:12s}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:transparent}
+  a.ad{position:relative;display:block;overflow:hidden;color:#fff;text-decoration:none;cursor:pointer;
+    background:radial-gradient(120% 110% at 30% 25%,#FF7A1F 0%,var(--or) 45%,var(--or-d) 100%)}
+  .rays{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;margin:-130% 0 0 -130%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.08) 0 7deg,rgba(255,255,255,0) 7deg 14deg);animation:spin 40s linear infinite}
+  .spark{position:absolute;z-index:3;color:var(--yel);font:400 18px/1 sans-serif;animation:tw 1.8s ease-in-out infinite}
+  .spark:nth-of-type(2){animation-delay:.6s}.spark:nth-of-type(3){animation-delay:1.2s}
+
+  .logo,.logo-big{position:absolute;z-index:7;display:block;height:auto;filter:drop-shadow(0 4px 6px rgba(120,20,0,.25))}
+  .logo{animation:lg var(--t) infinite}
+  .logo-big{opacity:0;animation:t2 var(--t) infinite}
+  .pack{position:absolute;z-index:5;height:auto;filter:drop-shadow(0 16px 18px rgba(90,20,0,.35));opacity:0}
+  .pack-1{animation:p1 var(--t) infinite}
+  .pack-3{animation:p3 var(--t) infinite}
+  .pack-2{display:none;animation:p2 var(--t) infinite}
+
+  .txt{position:absolute;z-index:6;font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em;color:#fff;text-shadow:0 3px 0 rgba(150,30,0,.35)}
+  .txt>span{display:block}
+  .txt .y{color:var(--yel)}
+  .txt .strip{display:inline-block;padding:.03em .16em .05em;margin-top:.06em;text-shadow:none;transform:rotate(-2deg)}
+  .txt .mag{background:var(--mag)}
+  .txt .blu{background:var(--blue)}
+  .h1{animation:t1 var(--t) infinite}
+  .h2{opacity:0;animation:t2 var(--t) infinite}
+  .h3{opacity:0;animation:t3 var(--t) infinite}
+  .cta{position:absolute;z-index:8;display:inline-flex;align-items:center;gap:.45em;background:var(--blue);color:#fff;font:400 1em/1 'Anton',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;border-radius:6px;box-shadow:0 4px 0 #123E94;opacity:0;animation:t3 var(--t) infinite}
+  .cta i{font-style:normal;display:inline-block;animation:nudge 1s ease-in-out infinite}
+  .ad:hover .cta{background:#2C74F5}
+
+  @keyframes t1{0%{opacity:0;transform:translateY(14px) scale(.96)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-12px)}}
+  @keyframes t2{0%,35%{opacity:0;transform:translateY(14px) scale(.96)}40%,61%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-12px)}}
+  @keyframes t3{0%,68%{opacity:0;transform:translateY(14px)}73%,95%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes lg{0%,30%{opacity:1}34%,64%{opacity:0}68%,100%{opacity:1}}
+  @keyframes p1{0%{opacity:0;transform:var(--p1-from)}6%,28%{opacity:1;transform:var(--p1-to)}33%,100%{opacity:0;transform:var(--p1-to)}}
+  @keyframes p2{0%,33%{opacity:0;transform:var(--p2-from)}40%,61%{opacity:1;transform:var(--p2-to)}66%,100%{opacity:0;transform:var(--p2-to)}}
+  @keyframes p3{0%,66%{opacity:0;transform:var(--p3-from)}73%,95%{opacity:1;transform:var(--p3-to)}100%{opacity:0;transform:var(--p3-to)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes tw{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+  /* ===== TAMAÑOS ===== */
+
+  /* 300 × 250 */
+  .s-300x250 .ad{width:300px;height:250px}
+  .s-300x250 .logo{left:12px;top:10px;width:122px}
+  .s-300x250 .h1{left:16px;top:62px;font-size:40px}
+  .s-300x250 .pack-1{width:168px;right:-22px;bottom:6px;--p1-from:translate(40px,10px) rotate(0deg);--p1-to:translate(0,0) rotate(-9deg)}
+  .s-300x250 .h2{left:16px;top:18px;font-size:30px}
+  .s-300x250 .logo-big{left:16px;top:150px;width:200px}
+  .s-300x250 .h3{left:16px;top:60px;font-size:34px}
+  .s-300x250 .pack-3{width:170px;right:-14px;top:70px;--p3-from:translate(30px,20px) rotate(0deg);--p3-to:translate(0,0) rotate(-8deg)}
+  .s-300x250 .cta{left:16px;bottom:16px;padding:10px 13px;font-size:15px}
+  .s-300x250 .spark.a{right:120px;top:16px}.s-300x250 .spark.b{right:16px;top:22px}.s-300x250 .spark.c{left:150px;bottom:20px}
+
+  /* 300 × 600 */
+  .s-300x600 .ad{width:300px;height:600px}
+  .s-300x600 .logo{left:20px;top:20px;width:190px}
+  .s-300x600 .h1{left:22px;top:110px;font-size:66px}
+  .s-300x600 .pack-1{width:300px;left:-6px;bottom:40px;--p1-from:translate(0,60px) rotate(0deg);--p1-to:translate(0,0) rotate(-8deg)}
+  .s-300x600 .h2{left:22px;top:60px;font-size:50px}
+  .s-300x600 .logo-big{left:20px;top:300px;width:260px}
+  .s-300x600 .pack-2{display:block;width:250px;left:26px;bottom:18px;--p2-from:translate(0,40px) rotate(0deg);--p2-to:translate(0,0) rotate(6deg)}
+  .s-300x600 .h3{left:22px;top:110px;font-size:58px}
+  .s-300x600 .pack-3{width:300px;left:0;top:270px;--p3-from:translate(0,40px) rotate(0deg);--p3-to:translate(0,0) rotate(-7deg)}
+  .s-300x600 .cta{left:22px;bottom:30px;padding:14px 20px;font-size:20px}
+  .s-300x600 .spark.a{right:28px;top:120px;font-size:26px}.s-300x600 .spark.b{right:70px;top:300px}.s-300x600 .spark.c{left:30px;bottom:120px;font-size:22px}
+
+  /* 160 × 600 */
+  .s-160x600 .ad{width:160px;height:600px}
+  .s-160x600 .logo{left:10px;top:16px;width:140px}
+  .s-160x600 .h1{left:14px;top:90px;font-size:40px}
+  .s-160x600 .pack-1{width:200px;left:-30px;bottom:60px;--p1-from:translate(0,50px) rotate(0deg);--p1-to:translate(0,0) rotate(-12deg)}
+  .s-160x600 .h2{left:14px;top:46px;font-size:34px}
+  .s-160x600 .logo-big{left:8px;top:250px;width:144px}
+  .s-160x600 .pack-2{display:block;width:190px;left:-14px;bottom:40px;--p2-from:translate(0,40px) rotate(0deg);--p2-to:translate(0,0) rotate(8deg)}
+  .s-160x600 .h3{left:14px;top:96px;font-size:40px}
+  .s-160x600 .pack-3{width:200px;left:-20px;top:280px;--p3-from:translate(0,40px) rotate(0deg);--p3-to:translate(0,0) rotate(-12deg)}
+  .s-160x600 .cta{left:10px;right:10px;justify-content:center;bottom:22px;padding:12px 4px;font-size:15px}
+  .s-160x600 .spark.a{right:16px;top:90px}.s-160x600 .spark.b{left:16px;top:260px}.s-160x600 .spark.c{right:20px;bottom:110px}
+
+  /* 970 × 250 */
+  .s-970x250 .ad{width:970px;height:250px}
+  .s-970x250 .logo{left:30px;top:22px;width:210px}
+  .s-970x250 .txt>span+span{margin-left:.24em}
+  .s-970x250 .h1{left:32px;top:104px;font-size:52px}
+  .s-970x250 .h1 span{display:inline}
+  .s-970x250 .pack-1{width:330px;right:40px;top:10px;--p1-from:translate(80px,0) rotate(0deg);--p1-to:translate(0,0) rotate(-6deg)}
+  .s-970x250 .h2{left:32px;top:56px;width:560px;font-size:50px}
+  .s-970x250 .h2 span{display:inline}
+  .s-970x250 .logo-big{right:46px;top:66px;width:340px}
+  .s-970x250 .h3{left:32px;top:100px;font-size:62px}
+  .s-970x250 .h3 span{display:inline}
+  .s-970x250 .pack-3{width:330px;right:40px;top:10px;--p3-from:translate(80px,0) rotate(0deg);--p3-to:translate(0,0) rotate(-6deg)}
+  .s-970x250 .cta{left:32px;bottom:30px;padding:13px 22px;font-size:20px}
+  .s-970x250 .spark.a{left:470px;top:30px;font-size:28px}.s-970x250 .spark.b{left:560px;bottom:40px}.s-970x250 .spark.c{right:20px;top:20px}
+
+  /* 728 × 90 */
+  .s-728x90 .ad{width:728px;height:90px}
+  .s-728x90 .logo{left:12px;top:20px;width:150px}
+  .s-728x90 .txt>span{display:inline}
+  .s-728x90 .txt>span+span{margin-left:.24em}
+  .s-728x90 .h1{left:178px;top:24px;font-size:34px}
+  .s-728x90 .h1 .strip{margin-top:0}
+  .s-728x90 .pack-1{width:128px;right:18px;top:2px;--p1-from:translate(30px,0) rotate(0deg);--p1-to:translate(0,0) rotate(-6deg)}
+  .s-728x90 .h2{left:16px;top:28px;font-size:30px}
+  .s-728x90 .logo-big{right:16px;top:20px;width:150px}
+  .s-728x90 .h3{left:178px;top:24px;font-size:36px}
+  .s-728x90 .pack-3{width:120px;right:168px;top:4px;--p3-from:translate(30px,0) rotate(0deg);--p3-to:translate(0,0) rotate(-6deg)}
+  .s-728x90 .cta{right:14px;top:50%;margin-top:-20px;height:40px;padding:0 14px;font-size:16px}
+  .s-728x90 .spark{display:none}
+</style>
+</head>
+<body>
+<a class="ad" href="https://www.ramo.com.co/familia-chocoramo/" target="_blank" rel="noopener" aria-label="Chocoramo — Para cada nivel de hambre hay un Chocoramo">
+  <span class="rays"></span>
+  <span class="spark a">✦</span><span class="spark b">✦</span><span class="spark c">✦</span>
+
+  <img class="logo" src="chocoramo-logo.png" alt="Chocoramo">
+
+  <!-- Frame 1 -->
+  <p class="txt h1"><span>El antojo</span><span>no tiene</span><span class="strip mag">tamaño</span></p>
+  <img class="pack pack-1" src="chocoramo-pack.png" alt="">
+
+  <!-- Frame 2 -->
+  <p class="txt h2"><span>Para cada</span><span class="y">nivel de hambre</span><span>hay un</span></p>
+  <img class="logo-big" src="chocoramo-logo.png" alt="">
+
+  <img class="pack pack-2" src="chocoramo-pack.png" alt="">
+
+  <!-- Frame 3 -->
+  <p class="txt h3"><span>Calma</span><span>el <span class="strip blu">antojo</span></span></p>
+  <img class="pack pack-3" src="chocoramo-pack.png" alt="">
+  <span class="cta">Cómpralo aquí <i>→</i></span>
+</a>
+<script>
+  (function(){
+    var ok=['300x250','300x600','160x600','970x250','728x90'];
+    var q=new URLSearchParams(location.search);
+    var s=(q.get('s')||'').toLowerCase();
+    if(ok.indexOf(s)<0){ var w=innerWidth,h=innerHeight; s=ok.reduce(function(b,k){var p=k.split('x');var d=Math.abs(p[0]-w)+Math.abs(p[1]-h);var r=b.split('x');return d<Math.abs(r[0]-w)+Math.abs(r[1]-h)?k:b;},'300x250'); }
+    document.body.className='s-'+s;
+    var t=parseFloat(q.get('t'));
+    if(!isNaN(t)&&document.getAnimations){ var freeze=function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});}; freeze(); addEventListener('load',freeze); setTimeout(freeze,300); }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>cutout</title></head>
+<body>
+<!-- Herramienta interna: recorta empaque y logo de la foto de Open Food Facts y deja los PNG (base64) en <pre> -->
+<pre id="out"></pre>
+<script>
+function load(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i)};i.src=src;});}
+function crop(img,x,y,w,h){var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.drawImage(img,x,y,w,h,0,0,w,h);return c;}
+function flood(c,isBg){ // fondo conectado al borde -> transparente (con borde suave)
+  var g=c.getContext('2d'),w=c.width,h=c.height,d=g.getImageData(0,0,w,h),p=d.data,seen=new Uint8Array(w*h),st=[];
+  for(var x=0;x<w;x++){st.push(x,0);st.push(x,h-1);} for(var y=0;y<h;y++){st.push(0,y);st.push(w-1,y);}
+  while(st.length){var yy=st.pop(),xx=st.pop();if(xx<0||yy<0||xx>=w||yy>=h)continue;var k=yy*w+xx;if(seen[k])continue;var i=k*4;var a=isBg(p[i],p[i+1],p[i+2]);if(a<=0)continue;seen[k]=1;p[i+3]=Math.round(255*(1-a));if(a>=0.999){st.push(xx+1,yy,xx-1,yy,xx,yy+1,xx,yy-1);}}
+  g.putImageData(d,0,0);return c;}
+function keep(c,isFg,sx,sy){ // conserva solo el componente conectado de colores del logo que contiene (sx,sy)
+  var g=c.getContext('2d'),w=c.width,h=c.height,d=g.getImageData(0,0,w,h),p=d.data,mark=new Uint8Array(w*h),st=[sx,sy];
+  while(st.length){var y=st.pop(),x=st.pop();if(x<0||y<0||x>=w||y>=h)continue;var k=y*w+x;if(mark[k])continue;var i=k*4;if(!isFg(p[i],p[i+1],p[i+2]))continue;mark[k]=1;st.push(x+1,y,x-1,y,x,y+1,x,y-1);}
+  // rellenar huecos internos (todo lo encerrado por el logo se conserva)
+  var out=new Uint8Array(w*h),q=[];for(var x=0;x<w;x++){q.push(x,0,x,h-1);}for(var y=0;y<h;y++){q.push(0,y,w-1,y);}
+  while(q.length){var yy=q.pop(),xx=q.pop();if(xx<0||yy<0||xx>=w||yy>=h)continue;var kk=yy*w+xx;if(out[kk]||mark[kk])continue;out[kk]=1;q.push(xx+1,yy,xx-1,yy,xx,yy+1,xx,yy-1);}
+  for(var j=0;j<w*h;j++){ if(out[j]) p[j*4+3]=0; }
+  // borde suave: píxeles opacos que tocan transparentes -> semitransparentes
+  for(var y=1;y<h-1;y++)for(var x=1;x<w-1;x++){var k=y*w+x;if(p[k*4+3]===255&&(out[k-1]||out[k+1]||out[k-w]||out[k+w]))p[k*4+3]=150;}
+  g.putImageData(d,0,0);return c;}
+function trim(c){var g=c.getContext('2d'),w=c.width,h=c.height,p=g.getImageData(0,0,w,h).data,x0=w,y0=h,x1=0,y1=0;for(var y=0;y<h;y++)for(var x=0;x<w;x++)if(p[(y*w+x)*4+3]>8){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}var o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);return o;}
+(async function(){
+  var x5=await load('off-chocoramo-x5.jpg');
+  // 1) Empaque: fondo blanco -> transparente
+  var pack=flood(crop(x5,0,320,1450,1020),function(r,g,b){var mn=Math.min(r,g,b),mx=Math.max(r,g,b);if(mx-mn>22)return 0;if(mn>=246)return 1;if(mn>=225)return (mn-225)/21;return 0;});
+  pack=trim(pack); var sc=document.createElement('canvas'); sc.width=760; sc.height=Math.round(pack.height*760/pack.width); var sg=sc.getContext('2d'); sg.imageSmoothingQuality='high'; sg.drawImage(pack,0,0,sc.width,sc.height); pack=sc;
+  // 2) Logo CHOCORAMO: solo rojo / blanco / azul conectados
+  var lgDone=true; var lg=crop(x5,372,682,786,268);
+  var isLogo=function(r,g,b){var mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+    if(mn>200) return true;                                   // blanco
+    if(r>170&&g<90&&b>40&&b<120) return true;                 // rojo frambuesa del borde
+    if(b>150&&r<120&&g>90) return true;                       // azul de las letras
+    if(r>150&&g<120&&b<140&&r-g>90&&b>g-10) return true;      // anti-alias rojo
+    return false;};
+  lg=trim(keep(lg,isLogo,393,130));
+  document.getElementById('out').textContent=JSON.stringify({pack:pack.toDataURL('image/png'),logo:lg.toDataURL('image/png'),pw:pack.width,ph:pack.height,lw:lg.width,lh:lg.height});
+})();
+</script>
+</body></html>
