@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American School Way — Display banner</title>
+<!--
+  Set display American School Way (presentación comercial AWS, slide 05 — Premium Display).
+  Artes a 2x: aws-300x600.png, aws-160x600.png, aws-300x250.png, aws-728x90.png, aws-468x60.png, aws-320x50.png
+  Uso: aws-banner.html?s=300x600  (opcional &t=ms congela la animación para miniaturas)
+-->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{overflow:hidden;background:#141C4B}
+  a.ad{position:relative;display:block;overflow:hidden;cursor:pointer;background:#141C4B}
+  a.ad img{display:block;width:100%;height:100%;animation:intro 1s cubic-bezier(.22,.61,.36,1) both}
+  /* brillo periódico sobre todo el banner */
+  a.ad::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 60%);background-size:260% 100%;background-position:160% 0;animation:sheen 5s ease-in-out 1.2s infinite}
+  a.ad:hover img{filter:brightness(1.06)}
+  @keyframes intro{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+  @keyframes sheen{0%{background-position:160% 0}35%,100%{background-position:-60% 0}}
+</style>
+</head>
+<body>
+<a class="ad" id="ad" href="https://americanschoolway.edu.co" target="_blank" rel="noopener" aria-label="American School Way — Transforma tu vida aprendiendo inglés"><img id="art" alt="American School Way"></a>
+<script>
+  (function(){
+    var ok=['300x600','160x600','300x250','728x90','468x60','320x50'];
+    var q=new URLSearchParams(location.search), s=(q.get('s')||'').toLowerCase();
+    if(ok.indexOf(s)<0){ var W=innerWidth,H=innerHeight; s=ok.reduce(function(b,k){var p=k.split('x'),r=b.split('x');return Math.abs(p[0]-W)+Math.abs(p[1]-H)<Math.abs(r[0]-W)+Math.abs(r[1]-H)?k:b;},'300x250'); }
+    var p=s.split('x'), ad=document.getElementById('ad'), img=document.getElementById('art');
+    ad.style.width=p[0]+'px'; ad.style.height=p[1]+'px';
+    document.documentElement.style.width=document.body.style.width=p[0]+'px';
+    document.documentElement.style.height=document.body.style.height=p[1]+'px';
+    img.src='aws-'+s+'.png'; img.alt='American School Way '+p[0]+' × '+p[1];
+    var t=parseFloat(q.get('t'));
+    if(!isNaN(t)&&document.getAnimations){ var f=function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});}; f(); addEventListener('load',f); setTimeout(f,300); }
+  })();
+</script>
+</body>
+</html>

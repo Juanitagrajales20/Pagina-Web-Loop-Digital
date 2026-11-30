@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>American School Way — thumbnail showroom</title>
+<!-- Composición 1200×630 para la card del showroom (se captura a uploads/display-aws.png).
+     Misma geometría que las cards de Display: esquina del panel en (134, 6), giro 10°, ancho 1068, bisel 44 px. -->
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{width:1200px;height:630px;overflow:hidden;background:transparent}
+  .panel{position:absolute;left:134px;top:6px;width:1068px;height:820px;border-radius:58px;transform-origin:0 0;transform:rotate(10deg);
+    background:linear-gradient(150deg,#C9D3FF 0%,#4F6BE8 26%,#1E2A78 58%,#141C4B 100%);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+  .inner{position:absolute;left:44px;top:44px;width:980px}
+  .lb{width:980px;height:121.2px;overflow:hidden;border-radius:4px}
+  .lb img{display:block;width:980px;height:auto}
+  .row{display:flex;gap:16px;margin-top:16px;align-items:flex-start}
+  .row img{display:block;border-radius:4px;box-shadow:0 14px 30px rgba(10,15,60,.3)}
+  .a{width:330px}.b{width:330px}.c{width:178px}
+  .arrow{position:absolute;right:22px;top:20px;width:130px;height:130px;border-radius:50%;border:3px solid #2A2668;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+  <div class="panel">
+    <div class="inner">
+      <div class="lb"><img src="aws-728x90.png" alt=""></div>
+      <div class="row">
+        <img class="a" src="aws-300x250.png" alt="">
+        <img class="b" src="aws-300x600.png" alt="">
+        <img class="c" src="aws-160x600.png" alt="">
+      </div>
+    </div>
+  </div>
+  <div class="arrow"><svg width="58" height="40" viewBox="0 0 58 40" fill="none" stroke="#2A2668" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h52M36 3l18 17-18 17"/></svg></div>
+</body>
+</html>
