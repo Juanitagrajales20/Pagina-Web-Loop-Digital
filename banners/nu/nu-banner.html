@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nu — Display banner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  Banner display Nu (HTML5, animado, loop 12 s, 3 frames).
+  Uso: nu-banner.html?s=300x250 | 300x600 | 160x600 | 970x250 | 728x90
+-->
+<style>
+  :root{
+    --nu:#820AD1; --nu-deep:#5B0A99; --nu-ink:#2C0750; --lav:#EBDDFF; --lav-2:#D3B8FF; --white:#FFFFFF;
+    --t:12s;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;background:transparent;overflow:hidden}
+  body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a.ad{position:relative;display:block;overflow:hidden;color:inherit;text-decoration:none;cursor:pointer;background:var(--nu)}
+
+  /* ---------- fondos por frame ---------- */
+  .bg{position:absolute;inset:0}
+  .bg-1{background:var(--lav);animation:f1 var(--t) infinite}
+  .bg-2{background:radial-gradient(120% 120% at 85% 15%, #9A2BE6 0%, var(--nu) 45%, var(--nu-deep) 100%);opacity:0;animation:f23 var(--t) infinite}
+  .orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);opacity:0;animation:f23 var(--t) infinite}
+
+  /* ---------- logo ---------- */
+  .logo{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center}
+  .logo svg{display:block;width:100%;height:auto}
+  .logo .p{fill:var(--nu);animation:logoInk var(--t) infinite}
+
+  /* ---------- textos ---------- */
+  .txt{position:absolute;z-index:5;font-weight:700;letter-spacing:-0.035em;line-height:1.02}
+  .h1{color:var(--nu-ink);animation:t1 var(--t) infinite}
+  .h1 b{color:var(--nu);font-weight:800}
+  .h2{color:var(--white);opacity:0;animation:t2 var(--t) infinite}
+  .h2 small{display:block;font-weight:600;letter-spacing:-0.01em;opacity:.85;margin-top:.45em;font-size:.48em;line-height:1.25}
+  .h3{color:var(--white);opacity:0;animation:t3 var(--t) infinite}
+  .cta{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:.5em;background:var(--white);color:var(--nu);font-weight:700;letter-spacing:-0.01em;border-radius:999px;white-space:nowrap;opacity:0;animation:t3 var(--t) infinite}
+  .cta i{font-style:normal;display:inline-block;animation:nudge 1s ease-in-out infinite}
+  .ad:hover .cta{background:var(--lav)}
+
+  /* ---------- tarjeta ---------- */
+  .card{position:absolute;z-index:4;border-radius:7%/11%;background:linear-gradient(135deg,#A23CF0 0%,var(--nu) 42%,#6A0FB0 100%);box-shadow:0 18px 40px rgba(44,7,80,.45), inset 0 1px 0 rgba(255,255,255,.25);opacity:0;animation:card var(--t) infinite}
+  .card::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.22) 45%,rgba(255,255,255,0) 60%);background-size:250% 100%;animation:shine 3s ease-in-out infinite}
+  .card .cl{position:absolute;left:8%;top:10%;width:20%}
+  .card .chip{position:absolute;left:8%;top:44%;width:14%;aspect-ratio:1.3;border-radius:16%;background:linear-gradient(135deg,#E9E2F2,#B9AECB)}
+  .card .wave{position:absolute;right:8%;top:42%;width:9%}
+  .card .nm{position:absolute;left:8%;bottom:11%;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.06em;font-size:6.2cqw}
+  .card{container-type:inline-size}
+
+  /* ---------- keyframes (frame 1: 0–33%, frame 2: 33–66%, frame 3: 66–100%) ---------- */
+  @keyframes f1{0%,30%{opacity:1}34%,96%{opacity:0}100%{opacity:1}}
+  @keyframes f23{0%,30%{opacity:0}34%,96%{opacity:1}100%{opacity:0}}
+  @keyframes logoInk{0%,30%{fill:var(--nu)}34%,96%{fill:#fff}100%{fill:var(--nu)}}
+  @keyframes t1{0%{opacity:0;transform:translateY(12px)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-10px)}}
+  @keyframes t2{0%,35%{opacity:0;transform:translateY(12px)}40%,61%{opacity:1;transform:none}66%,100%{opacity:0;transform:translateY(-10px)}}
+  @keyframes t3{0%,68%{opacity:0;transform:translateY(12px)}73%,95%{opacity:1;transform:none}100%{opacity:0}}
+  @keyframes card{0%,33%{opacity:0;transform:var(--c-from)}40%,95%{opacity:1;transform:var(--c-to)}100%{opacity:0;transform:var(--c-to)}}
+  @keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+  /* ---------- frame 1: monedas que se esfuman ---------- */
+  .coins{position:absolute;z-index:3;pointer-events:none;animation:coinsVis var(--t) infinite}
+  .coin{position:absolute;width:var(--c,44px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 30%,#B562F5 0%,var(--nu) 55%,#5B0A99 100%);box-shadow:inset 0 0 0 calc(var(--c,44px)*.08) rgba(255,255,255,.28),0 8px 18px rgba(91,10,153,.28);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:calc(var(--c,44px)*.5);animation:poof 3.6s ease-in infinite}
+  .coin::before{content:'$'}
+  .coin:nth-child(1){left:6%;bottom:4%;--c:54px;animation-delay:0s}
+  .coin:nth-child(2){left:34%;bottom:16%;--c:40px;animation-delay:.6s}
+  .coin:nth-child(3){left:60%;bottom:2%;--c:60px;animation-delay:1.2s}
+  .coin:nth-child(4){left:80%;bottom:22%;--c:34px;animation-delay:1.8s}
+  .coin:nth-child(5){left:20%;bottom:40%;--c:30px;animation-delay:2.4s}
+  .coin:nth-child(6){left:50%;bottom:46%;--c:38px;animation-delay:3s}
+  @keyframes poof{0%{opacity:0;transform:translateY(20px) scale(.9);filter:blur(0)}15%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}55%{opacity:1;filter:blur(0)}100%{opacity:0;transform:translateY(-70px) scale(1.25);filter:blur(10px)}}
+  @keyframes coinsVis{0%,29%{opacity:1}33%,100%{opacity:0}}
+
+  /* =========================================================
+     TAMAÑOS
+     ========================================================= */
+
+  /* 300 × 250 */
+  .s-300x250 .ad{width:300px;height:250px}
+  .s-300x250 .logo{left:18px;top:16px;width:40px}
+  .s-300x250 .txt{left:18px;right:18px;top:68px;font-size:27px}
+  .s-300x250 .h2{top:62px;right:100px;font-size:22px}
+  .s-300x250 .h3{top:72px;font-size:34px}
+  .s-300x250 .cta{left:18px;bottom:20px;padding:10px 16px;font-size:13px}
+  .s-300x250 .card{width:150px;aspect-ratio:1.586;right:-14px;bottom:48px;--c-from:translate(60px,20px) rotate(-4deg);--c-to:translate(0,0) rotate(-12deg)}
+  .s-300x250 .orb{width:220px;height:220px;right:-80px;top:-90px}
+  .s-300x250 .coins{left:18px;right:18px;bottom:8px;height:96px}
+  .s-300x250 .coin{--c:30px !important}
+  .s-300x250 .coin:nth-child(n+5){display:none}
+
+  .s-300x600 .coins{left:20px;right:20px;top:330px;height:240px}
+  .s-300x600 .coin:nth-child(1){--c:70px}.s-300x600 .coin:nth-child(3){--c:76px}
+
+  .s-160x600 .coins{left:12px;right:12px;top:300px;height:260px}
+  .s-160x600 .coin{--c:38px !important}
+  .s-160x600 .coin:nth-child(3){--c:48px !important}
+
+  .s-970x250 .coins{left:600px;right:40px;top:30px;bottom:20px}
+  .s-970x250 .coin:nth-child(1){--c:70px}.s-970x250 .coin:nth-child(3){--c:80px}
+
+  .s-728x90 .coins{left:530px;right:24px;top:6px;bottom:4px}
+  .s-728x90 .coin{--c:26px !important}
+  .s-728x90 .coin:nth-child(n+5){display:none}
+
+  /* 300 × 600 */
+  .s-300x600 .ad{width:300px;height:600px}
+  .s-300x600 .logo{left:24px;top:24px;width:52px}
+  .s-300x600 .txt{left:24px;right:24px;top:120px;font-size:40px}
+  .s-300x600 .h2{top:96px;font-size:36px}
+  .s-300x600 .h3{top:104px;font-size:48px}
+  .s-300x600 .cta{left:24px;bottom:30px;padding:13px 20px;font-size:15px}
+  .s-300x600 .card{width:230px;aspect-ratio:1.586;left:40px;top:330px;--c-from:translate(0,60px) rotate(0deg);--c-to:translate(0,0) rotate(-10deg)}
+  .s-300x600 .orb{width:380px;height:380px;right:-160px;bottom:-120px}
+
+  /* 160 × 600 */
+  .s-160x600 .ad{width:160px;height:600px}
+  .s-160x600 .logo{left:16px;top:18px;width:40px}
+  .s-160x600 .txt{left:16px;right:14px;top:92px;font-size:24px}
+  .s-160x600 .h2{top:80px;font-size:22px}
+  .s-160x600 .h3{top:92px;font-size:30px}
+  .s-160x600 .cta{left:14px;right:14px;justify-content:center;bottom:22px;padding:10px 8px;font-size:12px}
+  .s-160x600 .card{width:170px;aspect-ratio:1.586;left:-8px;top:330px;--c-from:translate(0,50px) rotate(90deg);--c-to:translate(0,0) rotate(78deg)}
+  .s-160x600 .orb{width:260px;height:260px;left:-60px;bottom:-110px}
+
+  /* 970 × 250 */
+  .s-970x250 .ad{width:970px;height:250px}
+  .s-970x250 .logo{left:36px;top:32px;width:60px}
+  .s-970x250 .txt{left:36px;top:100px;width:560px;font-size:44px}
+  .s-970x250 .h1{top:92px}
+  .s-970x250 .h2{top:84px;font-size:44px}
+  .s-970x250 .h3{top:100px;font-size:56px}
+  .s-970x250 .cta{left:auto;right:300px;bottom:40px;padding:14px 22px;font-size:16px}
+  .s-970x250 .card{width:240px;aspect-ratio:1.586;right:44px;top:44px;--c-from:translate(80px,0) rotate(0deg);--c-to:translate(0,0) rotate(-9deg)}
+  .s-970x250 .orb{width:420px;height:420px;right:-60px;top:-160px}
+
+  /* 728 × 90 */
+  .s-728x90 .ad{width:728px;height:90px}
+  .s-728x90 .logo{left:20px;top:25px;width:46px}
+  .s-728x90 .txt{left:90px;top:50%;width:420px;font-size:22px;margin-top:-.62em}
+  .s-728x90 .h1{margin-top:-.55em}
+  .s-728x90 .h2 small{display:none}
+  .s-728x90 .h3{font-size:26px;margin-top:-.55em}
+  .s-728x90 .cta{right:20px;top:50%;margin-top:-18px;height:36px;padding:0 16px;font-size:13px}
+  .s-728x90 .card{width:110px;aspect-ratio:1.586;right:200px;top:8px;--c-from:translate(40px,0) rotate(0deg);--c-to:translate(0,0) rotate(-8deg)}
+  .s-728x90 .orb{width:220px;height:220px;right:120px;top:-110px}
+</style>
+</head>
+<body>
+<a class="ad" href="https://nu.com.co" target="_blank" rel="noopener" aria-label="Nu Colombia — Tarjeta de Crédito Nu">
+  <span class="bg bg-1"></span>
+  <span class="bg bg-2"></span>
+  <span class="orb"></span>
+  <span class="coins" aria-hidden="true"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i></span>
+
+  <span class="logo" aria-hidden="true">
+    <svg viewBox="0 0 263.84207 145.56737"><path class="p" d="M 47.627598,13.88565 C 55.970918,5.12022 67.038188,0 80.040158,0 c 25.329302,0 42.122862,18.49361 45.335812,46.19831 1.04173,8.99702 1.03217,21.68146 1.02172,36.37338 -0.002,1.50662 -0.002,3.03464 -0.002,4.58175 v 55.03839 H 91.563068 v -40.70812 c 0,0 -0.071,-34.84036 -0.28386,-41.3518 -0.93482,-28.35945 -17.72383,-46.17911 -43.65497,-46.19826 -7.8236,8.26577 -12.01559,18.3721 -12.63381,33.82498 -0.085,2.15531 -0.0636,9.79491 -0.0354,19.86367 0.0146,5.2168 0.031,11.08592 0.0354,17.18204 0.0258,26.53388 0,57.39341 0,57.39341 H 0.15770145 V 79.54842 c 0,-2.14668 -0.03915,-4.31155 -0.07839,-6.48506 -0.0789999971,-4.37205 -0.158626,-8.77775 0.07839,-13.14025 C 0.55125245,52.65062 1.8093225,45.5014 5.2028685,38.85995 12.970658,23.64481 28.886888,13.84835 45.854848,13.84835 c 0.59274,0 1.18593,0.0137 1.77275,0.0364 z"/><path class="p" d="m 263.68433,85.64499 c 0.237,-4.36249 0.15739,-8.76866 0.0787,-13.14025 -0.0396,-2.17351 -0.0787,-4.33838 -0.0787,-6.48505 V 3.37022 h -34.83218 c 0,0 -0.026,30.85953 0,57.39309 0.004,6.09612 0.0205,11.96479 0.035,17.18159 0.0282,10.06921 0.0496,17.70881 -0.035,19.86413 -0.61821,15.45342 -4.81056,25.55948 -12.63394,33.82548 -25.93069,-0.0182 -42.71923,-17.83938 -43.65451,-46.19832 -0.2129,-6.51144 -0.30297,-22.66995 -0.30297,-41.38451 V 3.34361 l -34.80669,0.0318 v 55.03852 c 0,1.54712 -0.002,3.07468 -0.002,4.58176 -0.011,14.69191 -0.02,27.3759 1.0217,36.37338 3.20615,27.70479 19.9997,46.1983 45.329,46.1983 13.00242,0 24.06969,-5.12035 32.41301,-13.88582 0.58637,0.0227 1.17911,0.0364 1.77184,0.0364 16.96778,0 32.88429,-9.79628 40.65217,-25.01133 3.39355,-6.642 4.65135,-13.79076 5.04484,-21.06325 z"/></svg>
+  </span>
+
+  <p class="txt h1">¿Vas a dejar que tu dinero <b>se esfume?</b></p>
+  <p class="txt h2">Beneficios sin asteriscos.<small>Tarjeta de Crédito Nu</small></p>
+  <p class="txt h3">Seguro es Nu.</p>
+  <span class="cta">Pídela en la app <i>→</i></span>
+
+  <span class="card" aria-hidden="true">
+    <svg class="cl" viewBox="0 0 263.84207 145.56737"><path fill="#fff" d="M 47.627598,13.88565 C 55.970918,5.12022 67.038188,0 80.040158,0 c 25.329302,0 42.122862,18.49361 45.335812,46.19831 1.04173,8.99702 1.03217,21.68146 1.02172,36.37338 -0.002,1.50662 -0.002,3.03464 -0.002,4.58175 v 55.03839 H 91.563068 v -40.70812 c 0,0 -0.071,-34.84036 -0.28386,-41.3518 -0.93482,-28.35945 -17.72383,-46.17911 -43.65497,-46.19826 -7.8236,8.26577 -12.01559,18.3721 -12.63381,33.82498 -0.085,2.15531 -0.0636,9.79491 -0.0354,19.86367 0.0146,5.2168 0.031,11.08592 0.0354,17.18204 0.0258,26.53388 0,57.39341 0,57.39341 H 0.15770145 V 79.54842 c 0,-2.14668 -0.03915,-4.31155 -0.07839,-6.48506 -0.0789999971,-4.37205 -0.158626,-8.77775 0.07839,-13.14025 C 0.55125245,52.65062 1.8093225,45.5014 5.2028685,38.85995 12.970658,23.64481 28.886888,13.84835 45.854848,13.84835 c 0.59274,0 1.18593,0.0137 1.77275,0.0364 z"/><path fill="#fff" d="m 263.68433,85.64499 c 0.237,-4.36249 0.15739,-8.76866 0.0787,-13.14025 -0.0396,-2.17351 -0.0787,-4.33838 -0.0787,-6.48505 V 3.37022 h -34.83218 c 0,0 -0.026,30.85953 0,57.39309 0.004,6.09612 0.0205,11.96479 0.035,17.18159 0.0282,10.06921 0.0496,17.70881 -0.035,19.86413 -0.61821,15.45342 -4.81056,25.55948 -12.63394,33.82548 -25.93069,-0.0182 -42.71923,-17.83938 -43.65451,-46.19832 -0.2129,-6.51144 -0.30297,-22.66995 -0.30297,-41.38451 V 3.34361 l -34.80669,0.0318 v 55.03852 c 0,1.54712 -0.002,3.07468 -0.002,4.58176 -0.011,14.69191 -0.02,27.3759 1.0217,36.37338 3.20615,27.70479 19.9997,46.1983 45.329,46.1983 13.00242,0 24.06969,-5.12035 32.41301,-13.88582 0.58637,0.0227 1.17911,0.0364 1.77184,0.0364 16.96778,0 32.88429,-9.79628 40.65217,-25.01133 3.39355,-6.642 4.65135,-13.79076 5.04484,-21.06325 z"/></svg>
+    <span class="chip"></span>
+    <svg class="wave" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"><path d="M8 7.5a6 6 0 0 1 0 9M12 5a10 10 0 0 1 0 14M16 3a14 14 0 0 1 0 18"/></svg>
+    <span class="nm">NU · CRÉDITO</span>
+  </span>
+</a>
+<script>
+  (function(){
+    var ok=['300x250','300x600','160x600','970x250','728x90'];
+    var s=(new URLSearchParams(location.search).get('s')||'').toLowerCase();
+    if(ok.indexOf(s)<0){ var w=innerWidth,h=innerHeight; s=ok.reduce(function(b,k){var p=k.split('x');var d=Math.abs(p[0]-w)+Math.abs(p[1]-h);var q=b.split('x');return d<Math.abs(q[0]-w)+Math.abs(q[1]-h)?k:b;},'300x250'); }
+    document.body.className='s-'+s;
+    /* ?t=ms congela la animación en ese instante (miniaturas / capturas) */
+    var t=parseFloat(new URLSearchParams(location.search).get('t'));
+    if(!isNaN(t)&&document.getAnimations){ var freeze=function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});}; freeze(); addEventListener('load',freeze); setTimeout(freeze,300); }
+  })();
+</script>
+</body>
+</html>
