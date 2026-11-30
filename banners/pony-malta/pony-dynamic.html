@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pony Malta — Dynamic countdown 360×640</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,800;1,800&display=swap" rel="stylesheet">
+<!--
+  Dynamic Ad "Circuito Pony Malta" (presentación Bavaria, slide 06) — 360 × 640.
+  Diseño: pony-dynamic.png (792×1408, escala 0.4545). La cuenta regresiva corre en vivo
+  sobre los dígitos del diseño (tapados con el fondo #150D3D del contador).
+  ?t=ms congela animaciones (miniaturas).
+-->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:360px;height:640px;overflow:hidden;background:#0B0826}
+  a.ad{position:relative;display:block;width:360px;height:640px;overflow:hidden;cursor:pointer}
+  a.ad > img{display:block;width:360px;height:640px}
+  .digit{position:absolute;top:404px;width:38px;height:30px;margin-left:-19px;background:#150D3D;color:#FFD60A;font:italic 800 28px/30px 'Barlow Condensed',sans-serif;text-align:center;letter-spacing:-.01em}
+  .digit.tick{animation:tick .35s ease-out}
+  .d0{left:66.4px}.d1{left:142px}.d2{left:217.3px}.d3{left:293.2px}
+  /* brillo sobre el CTA amarillo (y 1062–1138 en el original) */
+  .shine{position:absolute;left:21px;top:483px;width:318px;height:35px;border-radius:5px;overflow:hidden;pointer-events:none}
+  .shine::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%);background-size:250% 100%;animation:sh 2.6s ease-in-out infinite}
+  .ad:hover .shine{outline:2px solid #fff}
+  /* punto rojo "cupos limitados" parpadeando (x 578, y 876) */
+  .live{position:absolute;left:260.5px;top:396.2px;width:4.5px;height:4.5px;border-radius:50%;background:#FF3B5C;box-shadow:0 0 0 0 rgba(255,59,92,.7);animation:pulse 1.4s infinite}
+  @keyframes tick{0%{transform:translateY(-4px);opacity:.3}100%{transform:none;opacity:1}}
+  @keyframes sh{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,92,.7)}70%{box-shadow:0 0 0 6px rgba(255,59,92,0)}100%{box-shadow:0 0 0 0 rgba(255,59,92,0)}}
+</style>
+</head>
+<body>
+<a class="ad" href="https://www.bavaria.co" target="_blank" rel="noopener" aria-label="Circuito Pony Malta — Compra tus entradas">
+  <img src="pony-dynamic.png" alt="Circuito Pony Malta — la carrera arranca en">
+  <span class="digit d0" id="d0">12</span><span class="digit d1" id="d1">08</span><span class="digit d2" id="d2">45</span><span class="digit d3" id="d3">30</span>
+  <span class="live"></span>
+  <span class="shine"></span>
+</a>
+<script>
+  (function(){
+    var q=new URLSearchParams(location.search), frozen=!isNaN(parseFloat(q.get('t')));
+    // Demo: la carrera arranca 12 d 08 h 45 m 30 s después de abrir el anuncio (el diseño muestra esa misma cuenta)
+    var end=Date.now()+((12*24+8)*3600+45*60+30)*1000;
+    var el=[0,1,2,3].map(function(i){return document.getElementById('d'+i);});
+    function pad(n){return (n<10?'0':'')+n;}
+    function draw(){
+      var s=Math.max(0,Math.round((end-Date.now())/1000));
+      var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].map(pad);
+      v.forEach(function(x,i){ if(el[i].textContent!==x){ el[i].textContent=x; el[i].classList.remove('tick'); void el[i].offsetWidth; el[i].classList.add('tick'); } });
+    }
+    if(!frozen){ draw(); setInterval(draw,1000); }
+    else if(document.getAnimations){ var t=parseFloat(q.get('t')); var f=function(){document.getAnimations().forEach(function(a){a.pause();a.currentTime=t;});}; f(); addEventListener('load',f); setTimeout(f,300); }
+  })();
+</script>
+</body>
+</html>
